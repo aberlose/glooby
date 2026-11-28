@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+.superpowers/
+.DS_Store
+*.log
+.env
+.env.local
+.env.*.local
+.env.staging
+.env.production
