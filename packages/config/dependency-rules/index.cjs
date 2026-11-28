@@ -33,9 +33,20 @@ module.exports = {
     },
     {
       name: 'contracts-depend-only-on-zod',
+      comment: 'npm packages and Node built-ins other than zod are forbidden in the contract.',
       severity: 'error',
       from: { path: '^packages/contracts/', pathNot: '\\.test\\.ts$' },
-      to: { dependencyTypes: ['npm', 'npm-dev', 'npm-peer', 'npm-optional'], pathNot: '/zod/' },
+      to: {
+        dependencyTypes: ['npm', 'npm-dev', 'npm-peer', 'npm-optional', 'npm-no-pkg', 'core'],
+        pathNot: '/zod/',
+      },
+    },
+    {
+      name: 'contracts-depend-only-on-zod',
+      comment: 'Other workspace packages are forbidden in the contract too.',
+      severity: 'error',
+      from: { path: '^packages/contracts/', pathNot: '\\.test\\.ts$' },
+      to: { path: '^packages/', pathNot: '^packages/contracts/' },
     },
     {
       name: 'api-repository-is-the-bottom-layer',
@@ -67,7 +78,9 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: 'node_modules' },
-    exclude: { path: '(^|/)(node_modules|dist|coverage|\\.turbo|test/fixtures)/' },
+    // node_modules is not excluded: npm targets must stay in the graph for the contracts rule;
+    // doNotFollow already stops dependency-cruiser from descending into them.
+    exclude: { path: '(^|/)(dist|coverage|\\.turbo|test/fixtures)/' },
     tsPreCompilationDeps: true,
     enhancedResolveOptions: {
       exportsFields: ['exports'],

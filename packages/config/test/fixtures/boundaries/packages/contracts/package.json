@@ -1,0 +1,1 @@
+{ "name": "contracts-fixture", "private": true, "dependencies": { "zod": "*", "lodash": "*" } }
