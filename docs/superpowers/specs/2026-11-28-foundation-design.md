@@ -8,7 +8,7 @@
 
 ## 1. Context
 
-Glooby is a mobile app (iOS + Android) to track books (*want to read*, *reading*, *read*), build collections shared with friends, and follow a feed of what friends are reading. Recommendations and AI-powered features are planned later.
+Glooby is a mobile app (iOS + Android) to track books (_want to read_, _reading_, _read_), build collections shared with friends, and follow a feed of what friends are reading. Recommendations and AI-powered features are planned later.
 
 The owner develops alone, with an AI-first workflow (Claude Code + Superpowers + a selection of Matt Pocock skills). The code must be production-grade, very clean and well documented.
 
@@ -26,15 +26,15 @@ The project is split into sub-projects, each with its own spec → plan → impl
 
 ### 1.2 Constraints
 
-| Constraint | Consequence |
-|---|---|
-| Solo developer, AI-first | Rules must be machine-enforced and written where agents read them |
-| No ops expertise | Managed services only; deployments driven by CI |
-| Budget-sensitive | Free tiers in phase 1; paid production only when real testers' data exists |
+| Constraint                             | Consequence                                                                    |
+| -------------------------------------- | ------------------------------------------------------------------------------ |
+| Solo developer, AI-first               | Rules must be machine-enforced and written where agents read them              |
+| No ops expertise                       | Managed services only; deployments driven by CI                                |
+| Budget-sensitive                       | Free tiers in phase 1; paid production only when real testers' data exists     |
 | Public app on both stores (eventually) | Store requirements (account deletion, Sign in with Apple, privacy) anticipated |
-| UI in English and French from day one | i18n built into the skeleton |
-| All code, docs, commits in English | Applies to every file in the repo |
-| GitHub | Repo, PRs, Actions, environments |
+| UI in English and French from day one  | i18n built into the skeleton                                                   |
+| All code, docs, commits in English     | Applies to every file in the repo                                              |
+| GitHub                                 | Repo, PRs, Actions, environments                                               |
 
 ---
 
@@ -42,14 +42,14 @@ The project is split into sub-projects, each with its own spec → plan → impl
 
 Recorded here as an input; it will live in `docs/product/brand.md` and drive sub-project 2.
 
-| | |
-|---|---|
-| **Audience** | Occasional, social readers and small groups of people who know each other (friends, family, small book clubs) |
-| **Positioning** | *A private, beautiful space to share your reading life with the people you love.* Primary: "between us". Strong secondary: beauty. |
-| **Personality** | Playful, curious, modern. Casual, friendly tone. |
-| **Mascot** | Glooby, a small round, squishy hybrid creature (part animal, part invented). Discreet presence: icon, empty states, celebrations. |
-| **Name** | Glooby, pronounced "gloo-bee" in both languages. Code name and brand are the same: repo `glooby`, packages `@glooby/*`. |
-| **Owner action** | Run a TMview trademark search (classes 9, 41, 42, 45) before any store release or logo commission. |
+|                  |                                                                                                                                    |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Audience**     | Occasional, social readers and small groups of people who know each other (friends, family, small book clubs)                      |
+| **Positioning**  | _A private, beautiful space to share your reading life with the people you love._ Primary: "between us". Strong secondary: beauty. |
+| **Personality**  | Playful, curious, modern. Casual, friendly tone.                                                                                   |
+| **Mascot**       | Glooby, a small round, squishy hybrid creature (part animal, part invented). Discreet presence: icon, empty states, celebrations.  |
+| **Name**         | Glooby, pronounced "gloo-bee" in both languages. Code name and brand are the same: repo `glooby`, packages `@glooby/*`.            |
+| **Owner action** | Run a TMview trademark search (classes 9, 41, 42, 45) before any store release or logo commission.                                 |
 
 The brand name appears only in app configuration (display name, store listing) and translations. Code identifiers use `glooby` as a code name, so a rebrand would not require a refactor. The iOS bundle identifier and Android package name are fixed at the first store release.
 
@@ -77,32 +77,32 @@ The brand name appears only in app configuration (display name, store listing) a
 
 ### 3.2 Technology choices
 
-| Layer | Choice | Rejected alternatives |
-|---|---|---|
-| Mobile | Expo (React Native), TypeScript | Flutter (second language), native (two apps) |
-| API | Node LTS + Hono + `@hono/zod-openapi` | NestJS (heavy, decorator-based), Kotlin/Spring (two languages, JVM hosting cost) |
-| Database | Postgres managed by Supabase, accessed with Drizzle ORM | Firebase (NoSQL, poor fit for relational social data) |
-| Auth | Supabase Auth (email first; Apple and Google sign-in later) | Custom auth |
-| API hosting | Fly.io (Paris region), Docker image deployed by CI | Railway (higher fixed cost, no auto-stop), VPS (too much ops) |
-| Error monitoring | Sentry (app + API) | — |
+| Layer            | Choice                                                      | Rejected alternatives                                                            |
+| ---------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Mobile           | Expo (React Native), TypeScript                             | Flutter (second language), native (two apps)                                     |
+| API              | Node LTS + Hono + `@hono/zod-openapi`                       | NestJS (heavy, decorator-based), Kotlin/Spring (two languages, JVM hosting cost) |
+| Database         | Postgres managed by Supabase, accessed with Drizzle ORM     | Firebase (NoSQL, poor fit for relational social data)                            |
+| Auth             | Supabase Auth (email first; Apple and Google sign-in later) | Custom auth                                                                      |
+| API hosting      | Fly.io (Paris region), Docker image deployed by CI          | Railway (higher fixed cost, no auto-stop), VPS (too much ops)                    |
+| Error monitoring | Sentry (app + API)                                          | —                                                                                |
 
 ---
 
 ## 4. Mobile app
 
-| Need | Choice |
-|---|---|
-| Platform | Latest Expo SDK, New Architecture, TypeScript `strict` |
-| Navigation | Expo Router (file-based, deep links for shared collections) |
-| UI | NativeWind + React Native Reusables (shadcn-style, copied into the repo) + an in-house design system (tokens + primitives). Placeholder token values in the foundation; real identity in sub-project 2. Light and dark themes. |
-| API access | Hono RPC client (types inferred from the API, no codegen) + TanStack Query (cache, refetch, cursor pagination, loading/error states) |
-| UI state | Zustand, for small client-only state |
-| Forms | React Hook Form + Zod, reusing `@glooby/contracts` schemas |
-| Storage | `expo-secure-store` for session tokens; MMKV to persist the TanStack Query cache (read-only offline use) |
-| Lists, images | FlashList, `expo-image` |
-| i18n | i18next + `expo-localization`; `en` and `fr` from day one; API error codes translated client-side |
-| Tests | Jest + React Native Testing Library; Maestro for end-to-end flows |
-| Errors | Sentry (Expo SDK) |
+| Need          | Choice                                                                                                                                                                                                                         |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Platform      | Latest Expo SDK, New Architecture, TypeScript `strict`                                                                                                                                                                         |
+| Navigation    | Expo Router (file-based, deep links for shared collections)                                                                                                                                                                    |
+| UI            | NativeWind + React Native Reusables (shadcn-style, copied into the repo) + an in-house design system (tokens + primitives). Placeholder token values in the foundation; real identity in sub-project 2. Light and dark themes. |
+| API access    | Hono RPC client (types inferred from the API, no codegen) + TanStack Query (cache, refetch, cursor pagination, loading/error states)                                                                                           |
+| UI state      | Zustand, for small client-only state                                                                                                                                                                                           |
+| Forms         | React Hook Form + Zod, reusing `@glooby/contracts` schemas                                                                                                                                                                     |
+| Storage       | `expo-secure-store` for session tokens; MMKV to persist the TanStack Query cache (read-only offline use)                                                                                                                       |
+| Lists, images | FlashList, `expo-image`                                                                                                                                                                                                        |
+| i18n          | i18next + `expo-localization`; `en` and `fr` from day one; API error codes translated client-side                                                                                                                              |
+| Tests         | Jest + React Native Testing Library; Maestro for end-to-end flows                                                                                                                                                              |
+| Errors        | Sentry (Expo SDK)                                                                                                                                                                                                              |
 
 **Code organization:** feature folders (`src/features/<feature>/` with screens, hooks, components). `app/` contains thin Expo Router route files that delegate to features. Shared building blocks go in `src/ui/` (design system) and `src/lib/` (API client, auth, i18n, storage setup).
 
@@ -110,20 +110,20 @@ The brand name appears only in app configuration (display name, store listing) a
 
 ## 5. API and data
 
-| Need | Choice |
-|---|---|
-| Framework | Hono with `@hono/zod-openapi`: each route declares Zod schemas, which provide validation, RPC types and OpenAPI at once |
-| API docs | Generated OpenAPI spec + Scalar UI (never hand-written) |
-| Data access | Drizzle ORM; `drizzle-kit` writes SQL migrations to `apps/api/migrations/` (committed and reviewed in PRs) |
-| Local database | Supabase CLI (Docker): local Postgres + Auth matching production |
-| Authentication | Middleware verifies the Supabase JWT against Supabase's public signing keys (JWKS) with `jose` and exposes `userId` to handlers |
-| Authorization | Explicit rules in service code (for example "only the owner or an invited friend can read this collection"), covered by tests. Defense in depth: direct client access to the database is closed. |
-| Errors | RFC 9457 Problem Details with stable machine-readable error codes |
-| Configuration | Environment variables validated with Zod at startup (fail fast) |
-| Logging | pino (structured JSON), request ID per request, Sentry |
-| Public-API hardening | Rate limiting, strict CORS, security headers |
-| Pagination | Cursor-based |
-| Background jobs (reserved, not built) | pg-boss (Postgres-backed queue, no Redis) |
+| Need                                  | Choice                                                                                                                                                                                           |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Framework                             | Hono with `@hono/zod-openapi`: each route declares Zod schemas, which provide validation, RPC types and OpenAPI at once                                                                          |
+| API docs                              | Generated OpenAPI spec + Scalar UI (never hand-written)                                                                                                                                          |
+| Data access                           | Drizzle ORM; `drizzle-kit` writes SQL migrations to `apps/api/migrations/` (committed and reviewed in PRs)                                                                                       |
+| Local database                        | Supabase CLI (Docker): local Postgres + Auth matching production                                                                                                                                 |
+| Authentication                        | Middleware verifies the Supabase JWT against Supabase's public signing keys (JWKS) with `jose` and exposes `userId` to handlers                                                                  |
+| Authorization                         | Explicit rules in service code (for example "only the owner or an invited friend can read this collection"), covered by tests. Defense in depth: direct client access to the database is closed. |
+| Errors                                | RFC 9457 Problem Details with stable machine-readable error codes                                                                                                                                |
+| Configuration                         | Environment variables validated with Zod at startup (fail fast)                                                                                                                                  |
+| Logging                               | pino (structured JSON), request ID per request, Sentry                                                                                                                                           |
+| Public-API hardening                  | Rate limiting, strict CORS, security headers                                                                                                                                                     |
+| Pagination                            | Cursor-based                                                                                                                                                                                     |
+| Background jobs (reserved, not built) | pg-boss (Postgres-backed queue, no Redis)                                                                                                                                                        |
 
 **Module structure:** one folder per domain under `src/modules/` (`library`, `collections`, `social`, `feed` as features arrive). Each module has three layers with one-way dependencies:
 
@@ -190,11 +190,11 @@ glooby/
 
 Three families, each with its own lifecycle:
 
-| Family | Files | Rule |
-|---|---|---|
-| **Living reference** | `README.md`, `CLAUDE.md` files, `GLOSSARY.md`, `docs/architecture/`, `docs/guides/`, `docs/product/` | Updated in the same PR as the change it describes |
-| **Decision records** | `docs/adr/NNNN-<slug>.md` | Immutable. A changed decision gets a new ADR that supersedes the old one. |
-| **Work artifacts** | `docs/superpowers/specs/`, `docs/superpowers/plans/` | Snapshot of intent at the time of the work; not updated afterwards |
+| Family               | Files                                                                                                | Rule                                                                      |
+| -------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Living reference** | `README.md`, `CLAUDE.md` files, `GLOSSARY.md`, `docs/architecture/`, `docs/guides/`, `docs/product/` | Updated in the same PR as the change it describes                         |
+| **Decision records** | `docs/adr/NNNN-<slug>.md`                                                                            | Immutable. A changed decision gets a new ADR that supersedes the old one. |
+| **Work artifacts**   | `docs/superpowers/specs/`, `docs/superpowers/plans/`                                                 | Snapshot of intent at the time of the work; not updated afterwards        |
 
 ```
 docs/
@@ -223,7 +223,7 @@ docs/
   - 0005: Trunk-based development with promotion to production
   - 0006: Fly.io for API hosting
 - **API reference** is generated (OpenAPI + Scalar).
-- **In code:** TSDoc on each module's public interface (what it exports), not on every function. Comments explain *why*, never *what*.
+- **In code:** TSDoc on each module's public interface (what it exports), not on every function. Comments explain _why_, never _what_.
 - **Keeping docs current:**
   - the PR template has a documentation checklist (glossary, ADR, architecture, guides: "updated" or "not affected");
   - the final code review checks code/doc consistency;
@@ -270,32 +270,32 @@ Each plan batch produces one cohesive PR of about 400 changed lines at most.
 
 ### 8.3 Task sizes
 
-| Size | Example | Path |
-|---|---|---|
-| Fix | A bug, a typo | `systematic-debugging` → failing test reproducing the bug → fix → PR ✋ |
-| Small change | A filter, a field | Short design approved in chat ✋ → TDD → PR ✋ (no spec or plan file) |
-| Feature | Shared collections | Full lifecycle above |
+| Size         | Example            | Path                                                                    |
+| ------------ | ------------------ | ----------------------------------------------------------------------- |
+| Fix          | A bug, a typo      | `systematic-debugging` → failing test reproducing the bug → fix → PR ✋ |
+| Small change | A filter, a field  | Short design approved in chat ✋ → TDD → PR ✋ (no spec or plan file)   |
+| Feature      | Shared collections | Full lifecycle above                                                    |
 
 ### 8.4 Skill selection
 
 One skill per role, recorded in the root `CLAUDE.md` so agents do not mix overlapping skills.
 
-| Role | Skill | Not used (overlap) |
-|---|---|---|
-| Framing, spec | Superpowers `brainstorming` | — |
-| Stress-testing an idea (optional, large features) | Matt Pocock `grilling` | — |
-| Domain language, ADRs | Matt Pocock `domain-modeling` | — |
-| Planning | Superpowers `writing-plans` | — |
-| Execution | Superpowers `subagent-driven-development` | `executing-plans` (only without subagents) |
-| TDD | Superpowers `test-driven-development` | Matt Pocock `tdd` |
-| Module design | Matt Pocock `codebase-design` | — |
-| Debugging | Superpowers `systematic-debugging` | Matt Pocock `diagnosing-bugs` |
-| Final review | Matt Pocock `code-review` | Superpowers `requesting-code-review` |
-| Handling review feedback | Superpowers `receiving-code-review` | — |
-| PR description | Matt Pocock `pr` | — |
-| UI prototypes (sub-project 2) | Matt Pocock `prototype` | — |
-| Research in official docs | Matt Pocock `research` | — |
-| Guided manual steps (accounts, secrets) | Matt Pocock `wizard` | — |
+| Role                                              | Skill                                     | Not used (overlap)                         |
+| ------------------------------------------------- | ----------------------------------------- | ------------------------------------------ |
+| Framing, spec                                     | Superpowers `brainstorming`               | —                                          |
+| Stress-testing an idea (optional, large features) | Matt Pocock `grilling`                    | —                                          |
+| Domain language, ADRs                             | Matt Pocock `domain-modeling`             | —                                          |
+| Planning                                          | Superpowers `writing-plans`               | —                                          |
+| Execution                                         | Superpowers `subagent-driven-development` | `executing-plans` (only without subagents) |
+| TDD                                               | Superpowers `test-driven-development`     | Matt Pocock `tdd`                          |
+| Module design                                     | Matt Pocock `codebase-design`             | —                                          |
+| Debugging                                         | Superpowers `systematic-debugging`        | Matt Pocock `diagnosing-bugs`              |
+| Final review                                      | Matt Pocock `code-review`                 | Superpowers `requesting-code-review`       |
+| Handling review feedback                          | Superpowers `receiving-code-review`       | —                                          |
+| PR description                                    | Matt Pocock `pr`                          | —                                          |
+| UI prototypes (sub-project 2)                     | Matt Pocock `prototype`                   | —                                          |
+| Research in official docs                         | Matt Pocock `research`                    | —                                          |
+| Guided manual steps (accounts, secrets)           | Matt Pocock `wizard`                      | —                                          |
 
 ### 8.5 Agent guardrails
 
@@ -308,6 +308,7 @@ One skill per role, recorded in the root `CLAUDE.md` so agents do not mix overla
 ### 8.6 Continuity between sessions
 
 Context lives in files, not in the agent's memory:
+
 - `CLAUDE.md` files and `GLOSSARY.md` for rules and vocabulary;
 - the current spec and plan, whose checkboxes track progress;
 - the GitHub issue for the need.
@@ -320,25 +321,25 @@ A new session resumes by reading the active plan.
 
 ### 9.1 Local
 
-| Gate | Tool | When |
-|---|---|---|
-| Types | TypeScript `strict` + `noUncheckedIndexedAccess` | Editor, agent hook, pre-push, CI |
-| Lint | ESLint flat config: `typescript-eslint` strict type-checked, Expo config, React Hooks rules | Agent hook, pre-commit, CI |
-| Format | Prettier | Agent hook, pre-commit, CI |
-| Module boundaries | dependency-cruiser (rules from section 6) | Pre-commit, CI |
-| Commit messages | Conventional Commits via commitlint | Commit |
-| Git hooks | Lefthook: lint and format staged files on commit; typecheck and fast tests on push | Automatic |
+| Gate              | Tool                                                                                        | When                             |
+| ----------------- | ------------------------------------------------------------------------------------------- | -------------------------------- |
+| Types             | TypeScript `strict` + `noUncheckedIndexedAccess`                                            | Editor, agent hook, pre-push, CI |
+| Lint              | ESLint flat config: `typescript-eslint` strict type-checked, Expo config, React Hooks rules | Agent hook, pre-commit, CI       |
+| Format            | Prettier                                                                                    | Agent hook, pre-commit, CI       |
+| Module boundaries | dependency-cruiser (rules from section 6)                                                   | Pre-commit, CI                   |
+| Commit messages   | Conventional Commits via commitlint                                                         | Commit                           |
+| Git hooks         | Lefthook: lint and format staged files on commit; typecheck and fast tests on push          | Automatic                        |
 
 Biome was rejected: it has no type-aware rules and is a weaker fit for the Expo ecosystem.
 
 ### 9.2 Test pyramid
 
-| Level | Tool | Scope | Volume |
-|---|---|---|---|
-| Unit | Vitest (API), Jest (mobile) | Business rules, pure functions | Many |
-| Component | React Native Testing Library | Screens and components, no simulator | Medium |
-| API integration | Vitest + real Postgres | Routes through HTTP against a real database | Medium |
-| End-to-end | Maestro | Critical user journeys on the real app | Few |
+| Level           | Tool                         | Scope                                       | Volume |
+| --------------- | ---------------------------- | ------------------------------------------- | ------ |
+| Unit            | Vitest (API), Jest (mobile)  | Business rules, pure functions              | Many   |
+| Component       | React Native Testing Library | Screens and components, no simulator        | Medium |
+| API integration | Vitest + real Postgres       | Routes through HTTP against a real database | Medium |
+| End-to-end      | Maestro                      | Critical user journeys on the real app      | Few    |
 
 There is no global coverage target. TDD drives coverage; coverage is reported in CI.
 
@@ -370,11 +371,11 @@ Trunk-based. Short-lived feature branches merge into `main` through PRs. `main` 
 
 ### 10.2 Environments
 
-| | Local | Staging | Production (created in phase 2) |
-|---|---|---|---|
-| API | Node on the owner's machine | Fly.io app `glooby-api-staging` (auto-stop when idle), deployed on every merge to `main` | Fly.io app `glooby-api`, deployed after owner approval |
-| Database + Auth | Supabase CLI (Docker) with seed data | Supabase project `glooby-staging` (free plan) | Supabase project `glooby-prod` (Pro plan, daily backups) |
-| Mobile app | Development build pointing to the local API | "Glooby β": separate app identifier, marked icon, installable next to the real app | "Glooby" |
+|                 | Local                                       | Staging                                                                                  | Production (created in phase 2)                          |
+| --------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| API             | Node on the owner's machine                 | Fly.io app `glooby-api-staging` (auto-stop when idle), deployed on every merge to `main` | Fly.io app `glooby-api`, deployed after owner approval   |
+| Database + Auth | Supabase CLI (Docker) with seed data        | Supabase project `glooby-staging` (free plan)                                            | Supabase project `glooby-prod` (Pro plan, daily backups) |
+| Mobile app      | Development build pointing to the local API | "Glooby β": separate app identifier, marked icon, installable next to the real app       | "Glooby"                                                 |
 
 App variants are generated from a single `app.config.ts`. Only the identifier, name, icon and API URL change.
 
@@ -396,22 +397,22 @@ Migrations are always backward compatible (expand/contract), so rolling back mea
 
 ### 10.5 Mobile delivery
 
-| Trigger | Result |
-|---|---|
-| Merge on `main`, JS-only change (Expo fingerprint unchanged) | EAS Update publishes to the `staging` channel; Glooby β updates itself |
-| Merge on `main`, native change (fingerprint changed) | New staging build via EAS Build: Android APK through an EAS internal distribution link; iOS built locally for the owner's device in phase 1 |
-| Release (phase 3) | release-please maintains a release PR (version + changelog from Conventional Commits) ✋ → merge creates tag `vX.Y.Z` → EAS Build (production) → EAS Submit to TestFlight and the Play internal track → ✋ owner submits for store review from the consoles |
-| Urgent JS fix in production | EAS Update to the `production` channel after owner approval |
+| Trigger                                                      | Result                                                                                                                                                                                                                                                      |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Merge on `main`, JS-only change (Expo fingerprint unchanged) | EAS Update publishes to the `staging` channel; Glooby β updates itself                                                                                                                                                                                      |
+| Merge on `main`, native change (fingerprint changed)         | New staging build via EAS Build: Android APK through an EAS internal distribution link; iOS built locally for the owner's device in phase 1                                                                                                                 |
+| Release (phase 3)                                            | release-please maintains a release PR (version + changelog from Conventional Commits) ✋ → merge creates tag `vX.Y.Z` → EAS Build (production) → EAS Submit to TestFlight and the Play internal track → ✋ owner submits for store review from the consoles |
+| Urgent JS fix in production                                  | EAS Update to the `production` channel after owner approval                                                                                                                                                                                                 |
 
 EAS manages build numbers (remote versioning). The store release workflow is written in the foundation but **disabled** until phase 3.
 
 ### 10.6 Distribution phases
 
-| Phase | Distribution | Accounts |
-|---|---|---|
-| 1. Development and private alpha (now) | Android: EAS internal distribution link (APK). iOS: simulator + the owner's iPhone via a free Apple account and Xcode (re-signed every 7 days). | None |
-| 2. Wider beta | TestFlight + Play internal testing track | Apple Developer (99 $/year), Google Play (25 $ one-time) |
-| 3. Public release | App Store + Play Store | Same accounts |
+| Phase                                  | Distribution                                                                                                                                    | Accounts                                                 |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 1. Development and private alpha (now) | Android: EAS internal distribution link (APK). iOS: simulator + the owner's iPhone via a free Apple account and Xcode (re-signed every 7 days). | None                                                     |
+| 2. Wider beta                          | TestFlight + Play internal testing track                                                                                                        | Apple Developer (99 $/year), Google Play (25 $ one-time) |
+| 3. Public release                      | App Store + Play Store                                                                                                                          | Same accounts                                            |
 
 A web build of the app is kept as a fallback option and is not built: it would add a target to maintain.
 
@@ -425,6 +426,7 @@ A production environment (stable database with backups) must exist before tester
 ### 10.8 Store prerequisites
 
 Tracked as a checklist in `docs/guides/releasing.md`, with a `wizard` for manual steps:
+
 - developer accounts;
 - privacy policy URL;
 - in-app account deletion;
@@ -437,11 +439,11 @@ Tracked as a checklist in `docs/guides/releasing.md`, with a `wizard` for manual
 
 Public prices checked on 2026-11-28.
 
-| Phase | Running services | Estimate |
-|---|---|---|
-| 1. Development & private alpha | Supabase free (staging), Fly.io staging (auto-stop), EAS free (15 iOS + 15 Android builds/month, 1,000 OTA MAU), Sentry free, GitHub free | about 0–5 $/month |
-| 2. Wider beta | Adds production: Supabase Pro (25 $/month, backups) + Fly.io production (about 4 $/month); Apple and Google accounts | about 30 $/month + 99 $/year + 25 $ once |
-| 3. Public release | Same, plus EAS Starter (19 $/month) if quotas are exceeded | about 30–60 $/month, plus AI usage later |
+| Phase                          | Running services                                                                                                                          | Estimate                                 |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| 1. Development & private alpha | Supabase free (staging), Fly.io staging (auto-stop), EAS free (15 iOS + 15 Android builds/month, 1,000 OTA MAU), Sentry free, GitHub free | about 0–5 $/month                        |
+| 2. Wider beta                  | Adds production: Supabase Pro (25 $/month, backups) + Fly.io production (about 4 $/month); Apple and Google accounts                      | about 30 $/month + 99 $/year + 25 $ once |
+| 3. Public release              | Same, plus EAS Starter (19 $/month) if quotas are exceeded                                                                                | about 30–60 $/month, plus AI usage later |
 
 ---
 
@@ -449,18 +451,18 @@ Public prices checked on 2026-11-28.
 
 ### 12.1 In scope
 
-| Block | Content |
-|---|---|
-| Repo & tooling | pnpm + Turborepo monorepo, TypeScript strict, ESLint, Prettier, dependency-cruiser, Lefthook, commitlint |
-| Contract | `@glooby/contracts` with the first schemas (health, profile) and the error code catalog |
-| API | Full `platform/` layer (validated config, RFC 9457 errors, pino logging, auth middleware, rate limiting, CORS, security headers). Routes: `GET /health` and authenticated `GET /me` returning the user's profile. Drizzle with a first migration (`profiles` table, created on first authenticated call). OpenAPI + Scalar. Integration test setup. |
-| Mobile | Expo Router, NativeWind, design system with placeholder tokens, i18n en/fr, RPC client + TanStack Query, Sentry. Minimal journey: email sign-in → "Hello, {name}" screen fed by `/me`, plus sign-out. |
-| Tests | One example at every pyramid level, including a Maestro flow (launch + sign in) |
-| CI/CD | PR checks, nightly E2E, API deploy (staging automatic, production behind approval, dry-run against staging), EAS Update and builds for staging, release-please, disabled store release workflow, Dependabot |
-| Environments | Full local stack on Docker; staging: Supabase, Fly.io, EAS project, Sentry projects |
-| GitHub | Repo, `main` protection, PR template with documentation checklist, environments and secrets |
-| Agent setup | Three `CLAUDE.md` files with the skill table (section 8.4); `.claude/settings.json` with permissions and hooks |
-| Documentation | README, initial glossary, ADRs 0001–0006, architecture overview, brand platform, guides (local setup, adding a feature, releasing, secrets) |
+| Block          | Content                                                                                                                                                                                                                                                                                                                                             |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repo & tooling | pnpm + Turborepo monorepo, TypeScript strict, ESLint, Prettier, dependency-cruiser, Lefthook, commitlint                                                                                                                                                                                                                                            |
+| Contract       | `@glooby/contracts` with the first schemas (health, profile) and the error code catalog                                                                                                                                                                                                                                                             |
+| API            | Full `platform/` layer (validated config, RFC 9457 errors, pino logging, auth middleware, rate limiting, CORS, security headers). Routes: `GET /health` and authenticated `GET /me` returning the user's profile. Drizzle with a first migration (`profiles` table, created on first authenticated call). OpenAPI + Scalar. Integration test setup. |
+| Mobile         | Expo Router, NativeWind, design system with placeholder tokens, i18n en/fr, RPC client + TanStack Query, Sentry. Minimal journey: email sign-in → "Hello, {name}" screen fed by `/me`, plus sign-out.                                                                                                                                               |
+| Tests          | One example at every pyramid level, including a Maestro flow (launch + sign in)                                                                                                                                                                                                                                                                     |
+| CI/CD          | PR checks, nightly E2E, API deploy (staging automatic, production behind approval, dry-run against staging), EAS Update and builds for staging, release-please, disabled store release workflow, Dependabot                                                                                                                                         |
+| Environments   | Full local stack on Docker; staging: Supabase, Fly.io, EAS project, Sentry projects                                                                                                                                                                                                                                                                 |
+| GitHub         | Repo, `main` protection, PR template with documentation checklist, environments and secrets                                                                                                                                                                                                                                                         |
+| Agent setup    | Three `CLAUDE.md` files with the skill table (section 8.4); `.claude/settings.json` with permissions and hooks                                                                                                                                                                                                                                      |
+| Documentation  | README, initial glossary, ADRs 0001–0006, architecture overview, brand platform, guides (local setup, adding a feature, releasing, secrets)                                                                                                                                                                                                         |
 
 ### 12.2 Out of scope
 
