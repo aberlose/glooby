@@ -4,11 +4,12 @@
   "type": "module",
   "packageManager": "pnpm@12.23.0",
   "engines": {
-    "node": ">=26.13.1"
+    "node": "^26.13.1"
   },
   "scripts": {
     "build": "turbo run build",
-    "lint": "turbo run lint",
+    "lint": "turbo run lint && pnpm lint:root",
+    "lint:root": "eslint --no-warn-ignored \"*.{js,cjs,mjs}\" .dependency-cruiser.cjs",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "format": "prettier --write .",
@@ -17,8 +18,8 @@
     "prepare": "lefthook install"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.3.0",
-    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/cli": "~21.2.4",
+    "@commitlint/config-conventional": "~21.2.4",
     "@glooby/config": "workspace:*",
     "dependency-cruiser": "^18.9.0",
     "eslint": "^10.16.0",
