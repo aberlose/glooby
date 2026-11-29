@@ -9,7 +9,6 @@ coverage/
 
 # Secrets: the repository is public (ADR 0007).
 .env*
-!.env.example
 *.pem
 *.p8
 *.p12

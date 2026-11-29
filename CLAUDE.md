@@ -21,6 +21,7 @@ Spec: docs/superpowers/specs/2026-11-28-foundation-design.md. Brand: docs/produc
 - Module boundaries are enforced by dependency-cruiser (`.dependency-cruiser.cjs`); fix the design, never the rule.
 - TypeScript stays below 6.1 until typescript-eslint supports newer versions.
 - The repository is public: never commit secrets. Secrets live in GitHub Environments, EAS and Fly.io.
+- `.env*` files are ignored by git and unreadable to the agent. Example environment files are named `env.example` (no leading dot) so they stay readable and committed.
 
 ## Workflow and skills
 
