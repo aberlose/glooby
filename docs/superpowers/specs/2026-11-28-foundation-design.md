@@ -1,7 +1,8 @@
 # Glooby — Foundation & AI Workflow Design
 
 - **Date:** 2026-11-28
-- **Status:** Draft, awaiting owner review
+- **Status:** Approved by the owner on 2026-11-28
+- **Amended by:** [ADR 0007](../../adr/0007-public-repository.md) — the repository is public, which changes the cost notes of section 9.3 (unlimited CI minutes; CodeQL available for free)
 - **Scope:** Sub-project 1 of Glooby — the technical foundation and the AI-driven development workflow. No product feature is built here.
 
 ---
