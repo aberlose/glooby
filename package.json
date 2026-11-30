@@ -14,7 +14,7 @@
     "test": "turbo run test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "deps:check": "depcruise packages",
+    "deps:check": "depcruise apps packages",
     "prepare": "lefthook install"
   },
   "devDependencies": {
