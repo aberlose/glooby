@@ -1,5 +1,4 @@
 node_modules/
-!packages/config/test/fixtures/boundaries/packages/contracts/node_modules/
 dist/
 coverage/
 .turbo/
