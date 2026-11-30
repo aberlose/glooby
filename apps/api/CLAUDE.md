@@ -9,7 +9,7 @@ Hono on Node. Read the root `CLAUDE.md` first.
 
 ## Layout
 
-- `src/app.ts` — `createApp()` assembles middleware, API docs and module routes, and exports `AppType`
+- `src/app.ts` — `createApp()` assembles the API docs and module routes, and exports `AppType`
   for the mobile RPC client.
 - `src/server.ts` — process entry point: configuration, logger, HTTP server, shutdown. The only file
   that reads `process`.
@@ -17,7 +17,6 @@ Hono on Node. Read the root `CLAUDE.md` first.
   No business rules.
 - `src/modules/<domain>/` — `<domain>.routes.ts → <domain>.service.ts → <domain>.repository.ts`;
   dependency-cruiser enforces the direction.
-- `test/` — test helpers, and integration tests from batch 3.
 
 ## Rules
 

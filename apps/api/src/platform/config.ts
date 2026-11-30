@@ -5,6 +5,7 @@ const ConfigSchema = z.object({
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
 
+/** Validated server configuration, read once at startup by `loadConfig()`. */
 export type Config = z.infer<typeof ConfigSchema>;
 
 /**

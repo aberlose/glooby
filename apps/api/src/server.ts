@@ -12,6 +12,8 @@ const server = serve({ fetch: createApp().fetch, port: config.PORT }, (info) => 
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.once(signal, () => {
     logger.info({ signal }, 'shutting down');
+    // server.close() waits for open requests; never let a stuck one block shutdown.
+    setTimeout(() => process.exit(1), 10_000).unref();
     server.close(() => process.exit(0));
   });
 }

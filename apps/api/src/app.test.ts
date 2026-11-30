@@ -1,18 +1,21 @@
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
 import { createApp } from './app';
+
+const OpenApiDocument = z.object({
+  openapi: z.string(),
+  paths: z.record(z.string(), z.unknown()),
+  components: z.object({ schemas: z.record(z.string(), z.unknown()) }),
+});
 
 describe('app', () => {
   it('publishes an OpenAPI document generated from the routes', async () => {
     const response = await createApp().request('/openapi.json');
     expect(response.status).toBe(200);
-    const document = (await response.json()) as {
-      openapi: string;
-      paths: Record<string, unknown>;
-      components?: { schemas?: Record<string, unknown> };
-    };
+    const document = OpenApiDocument.parse(await response.json());
     expect(document.openapi).toBe('3.1.0');
     expect(Object.keys(document.paths)).toContain('/health');
-    expect(Object.keys(document.components?.schemas ?? {})).toContain('HealthResponse');
+    expect(Object.keys(document.components.schemas)).toContain('HealthResponse');
   });
 
   it('serves the API reference UI', async () => {

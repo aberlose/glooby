@@ -14,4 +14,5 @@ const getHealth = createRoute({
   },
 });
 
+/** Liveness route, used by local checks and, later, the hosting platform's health checks. */
 export const healthRoutes = createRouter().openapi(getHealth, (c) => c.json({ status: 'ok' }, 200));
