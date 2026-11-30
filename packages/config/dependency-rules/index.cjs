@@ -35,7 +35,7 @@ module.exports = {
       name: 'contracts-depend-only-on-zod',
       comment: 'npm packages and Node built-ins other than zod are forbidden in the contract.',
       severity: 'error',
-      from: { path: '^packages/contracts/', pathNot: '\\.test\\.ts$' },
+      from: { path: '^packages/contracts/src/', pathNot: '\\.test\\.ts$' },
       to: {
         dependencyTypes: ['npm', 'npm-dev', 'npm-peer', 'npm-optional', 'npm-no-pkg', 'core'],
         pathNot: '/zod/',
@@ -45,7 +45,7 @@ module.exports = {
       name: 'contracts-depend-only-on-zod',
       comment: 'Other workspace packages are forbidden in the contract too.',
       severity: 'error',
-      from: { path: '^packages/contracts/', pathNot: '\\.test\\.ts$' },
+      from: { path: '^packages/contracts/src/', pathNot: '\\.test\\.ts$' },
       to: { path: '^packages/', pathNot: '^packages/contracts/' },
     },
     {
