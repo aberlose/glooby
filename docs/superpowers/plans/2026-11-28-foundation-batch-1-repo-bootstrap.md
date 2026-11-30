@@ -76,6 +76,7 @@ glooby/
 **Files:** none.
 
 **Interfaces:**
+
 - Produces: Node 26.13.1 active in the repo folder, `pnpm` 12.23.0 available, `gh` authenticated.
 
 - [ ] **Step 1: Install fnm (Node version manager that reads `.node-version`)**
@@ -115,9 +116,11 @@ Expected: `v26.13.1`, `12.23.0`, and `Logged in to github.com account aberlose`.
 ### Task 2: GitHub repository, issues and `main` protection
 
 **Files:**
+
 - Modify: git history on `main` (bootstrap commit of the plans only)
 
 **Interfaces:**
+
 - Consumes: authenticated `gh` (Task 1).
 - Produces: remote `origin` = `github.com/aberlose/glooby`; issues #1–#9 (one per roadmap batch); `main` protected (PR required, no force push, no deletion, linear history, admins included).
 
@@ -201,9 +204,11 @@ git switch -c chore/1-repo-bootstrap
 ### Task 3: Workspace root
 
 **Files:**
+
 - Create: `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `.node-version`, `.editorconfig`, `.gitignore`, `.prettierignore`
 
 **Interfaces:**
+
 - Produces: root scripts `build`, `lint`, `typecheck`, `test`, `format`, `format:check`, `deps:check`, used by hooks (Tasks 6–7) and CI (Task 9).
 
 - [ ] **Step 1: Create `.node-version`**
@@ -339,6 +344,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 4: `@glooby/config` — TypeScript, ESLint and Prettier
 
 **Files:**
+
 - Create: `packages/config/package.json`, `packages/config/tsconfig/base.json`, `packages/config/eslint/index.js`, `packages/config/prettier/index.js`, `packages/config/eslint.config.js`
 - Create: `packages/config/test/config.test.js`
 - Create fixtures: `packages/config/test/fixtures/{valid,unchecked-index,floating-promise,type-imports}/…`
@@ -346,6 +352,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Modify: `package.json` (root devDependency on `@glooby/config`)
 
 **Interfaces:**
+
 - Produces:
   - `@glooby/config/tsconfig/base.json` — every TS project `extends` it.
   - `createConfig({ tsconfigRootDir: string, ignores?: string[] }): Linter.Config[]` from `@glooby/config/eslint` — every package's `eslint.config.js` calls it with `import.meta.dirname`.
@@ -394,7 +401,8 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const fixture = (name) => fileURLToPath(new URL(`./fixtures/${name}/`, import.meta.url));
-const run = (bin, args, cwd) => spawnSync('pnpm', ['exec', bin, ...args], { cwd, encoding: 'utf8' });
+const run = (bin, args, cwd) =>
+  spawnSync('pnpm', ['exec', bin, ...args], { cwd, encoding: 'utf8' });
 
 test('valid code type-checks with the base tsconfig', () => {
   const result = run('tsc', ['-p', '.'], fixture('valid'));
@@ -638,11 +646,13 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 5: Module-boundary rules (dependency-cruiser)
 
 **Files:**
+
 - Create: `packages/config/dependency-rules/index.cjs`, `.dependency-cruiser.cjs`
 - Create: `packages/config/test/dependency-rules.test.js`
 - Create fixtures under `packages/config/test/fixtures/boundaries/`
 
 **Interfaces:**
+
 - Consumes: `@glooby/config` package (Task 4).
 - Produces: rule names used in later batches' docs and CI output: `no-circular`, `packages-never-depend-on-apps`, `no-runtime-imports-between-apps`, `only-mobile-may-import-api-types`, `contracts-depend-only-on-zod`, `api-repository-is-the-bottom-layer`, `api-service-never-imports-routes`, `api-modules-talk-through-services`, `not-to-unresolvable`.
 
@@ -666,9 +676,7 @@ function violations() {
     { cwd, encoding: 'utf8' },
   );
   const report = JSON.parse(result.stdout);
-  return report.summary.violations
-    .map((v) => `${v.rule.name}: ${v.from} -> ${v.to}`)
-    .sort();
+  return report.summary.violations.map((v) => `${v.rule.name}: ${v.from} -> ${v.to}`).sort();
 }
 
 test('each boundary violation is reported, and only those', () => {
@@ -862,9 +870,11 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 6: Git hooks and commit conventions
 
 **Files:**
+
 - Create: `lefthook.yml`, `commitlint.config.js`
 
 **Interfaces:**
+
 - Consumes: root scripts (Task 3), `@glooby/config` (Task 4).
 - Produces: pre-commit (format + lint staged files), commit-msg (commitlint), pre-push (typecheck, dependency rules, tests).
 
@@ -934,9 +944,11 @@ Expected: PASS; the `format` and `lint` jobs run on the staged files.
 ### Task 7: Agent setup
 
 **Files:**
+
 - Create: `CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/format-and-lint.sh`
 
 **Interfaces:**
+
 - Consumes: root scripts (Task 3).
 - Produces: the agent's rules, skill table, permissions and edit hook. Batches 2 and 4 add `apps/api/CLAUDE.md` and `apps/mobile/CLAUDE.md`.
 
@@ -970,11 +982,11 @@ Spec: docs/superpowers/specs/2026-11-28-foundation-design.md. Brand: docs/produc
 
 ## Workflow and skills
 
-| Task size | Path |
-|---|---|
-| Fix | systematic-debugging → failing test → fix → PR |
-| Small change | short design approved in chat → TDD → PR |
-| Feature | full lifecycle below |
+| Task size    | Path                                           |
+| ------------ | ---------------------------------------------- |
+| Fix          | systematic-debugging → failing test → fix → PR |
+| Small change | short design approved in chat → TDD → PR       |
+| Feature      | full lifecycle below                           |
 
 Feature lifecycle: brainstorming (+ grilling for large features, + domain-modeling) → spec approved →
 writing-plans → plan approved → using-git-worktrees → subagent-driven-development with
@@ -1124,10 +1136,12 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 8: Founding documentation
 
 **Files:**
+
 - Create: `README.md`, `docs/product/brand.md`, `docs/architecture/overview.md`, `docs/guides/local-setup.md`
 - Create: `docs/adr/0001-dedicated-api.md` … `docs/adr/0006-fly-io-api-hosting.md`
 
 **Interfaces:**
+
 - Produces: the docs map referenced by `CLAUDE.md` (Task 7). Later batches extend `overview.md` and `local-setup.md`.
 
 - [ ] **Step 1: Write `README.md`**
@@ -1150,13 +1164,13 @@ Follow [docs/guides/local-setup.md](docs/guides/local-setup.md).
 
 ## Repository map
 
-| Path | Contents |
-|---|---|
-| `apps/mobile` | Expo app (from batch 4) |
-| `apps/api` | Hono API (from batch 2) |
-| `packages/contracts` | Shared API contract (from batch 2) |
-| `packages/config` | Shared TypeScript, ESLint, Prettier configs and dependency rules |
-| `docs/` | Product, architecture, decisions (ADR), guides, specs and plans |
+| Path                 | Contents                                                         |
+| -------------------- | ---------------------------------------------------------------- |
+| `apps/mobile`        | Expo app (from batch 4)                                          |
+| `apps/api`           | Hono API (from batch 2)                                          |
+| `packages/contracts` | Shared API contract (from batch 2)                               |
+| `packages/config`    | Shared TypeScript, ESLint, Prettier configs and dependency rules |
+| `docs/`              | Product, architecture, decisions (ADR), guides, specs and plans  |
 
 ## Contributing
 
@@ -1280,13 +1294,13 @@ Enforced by dependency-cruiser (`packages/config/dependency-rules/index.cjs`):
 
 ## Current state
 
-| Part | Status |
-|---|---|
-| Workspace, shared config, CI v1 | Batch 1 |
-| API platform, contracts | Not started (batch 2) |
-| Database, auth | Not started (batch 3) |
-| Mobile app | Not started (batches 4–5) |
-| Delivery pipelines | Not started (batches 7–8) |
+| Part                            | Status                    |
+| ------------------------------- | ------------------------- |
+| Workspace, shared config, CI v1 | Batch 1                   |
+| API platform, contracts         | Not started (batch 2)     |
+| Database, auth                  | Not started (batch 3)     |
+| Mobile app                      | Not started (batches 4–5) |
+| Delivery pipelines              | Not started (batches 7–8) |
 ```
 
 - [ ] **Step 5: Write `docs/guides/local-setup.md` (v1)**
@@ -1314,13 +1328,13 @@ Enforced by dependency-cruiser (`packages/config/dependency-rules/index.cjs`):
 
 ## Everyday commands
 
-| Command | What it does |
-|---|---|
-| `pnpm lint` | ESLint on every package |
-| `pnpm typecheck` | TypeScript on every package |
-| `pnpm test` | Tests on every package |
-| `pnpm deps:check` | Module-boundary rules |
-| `pnpm format` | Prettier on the whole repo |
+| Command           | What it does                |
+| ----------------- | --------------------------- |
+| `pnpm lint`       | ESLint on every package     |
+| `pnpm typecheck`  | TypeScript on every package |
+| `pnpm test`       | Tests on every package      |
+| `pnpm deps:check` | Module-boundary rules       |
+| `pnpm format`     | Prettier on the whole repo  |
 
 Later batches add the API, the database and the mobile app to this guide.
 ```
@@ -1342,9 +1356,11 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 9: GitHub configuration — CI v1, PR template, Dependabot
 
 **Files:**
+
 - Create: `.github/workflows/ci.yml`, `.github/pull_request_template.md`, `.github/dependabot.yml`
 
 **Interfaces:**
+
 - Consumes: root scripts (Task 3).
 - Produces: CI job names `checks` and `secret-scan`, made required in Task 10.
 
@@ -1470,6 +1486,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 **Files:** none.
 
 **Interfaces:**
+
 - Consumes: everything above.
 - Produces: merged batch 1 on `main`; required checks `checks` and `secret-scan` on `main`.
 

@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+.superpowers/
+.DS_Store
+*.log
+
+# Secrets: the repository is public (ADR 0007).
+.env*
+*.pem
+*.p8
+*.p12
+*.key
+*.keystore
+*.jks
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+*service-account*.json

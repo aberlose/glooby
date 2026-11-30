@@ -1,0 +1,27 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: '*.{js,cjs,mjs,ts,tsx,json,md,yml,yaml}'
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    - name: lint
+      glob: '*.{js,cjs,mjs,ts,tsx}'
+      exclude:
+        - 'packages/config/test/fixtures/**'
+      run: pnpm exec eslint --no-warn-ignored {staged_files}
+    - name: dependency rules
+      glob: '*.{js,cjs,mjs,ts,tsx}'
+      run: pnpm deps:check
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  jobs:
+    - name: typecheck
+      run: pnpm typecheck
+    - name: tests
+      run: pnpm test
