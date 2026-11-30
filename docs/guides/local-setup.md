@@ -34,4 +34,16 @@ pnpm install
 | `pnpm deps:check` | Module-boundary rules       |
 | `pnpm format`     | Prettier on the whole repo  |
 
-Later batches add the API, the database and the mobile app to this guide.
+## Run the API
+
+```bash
+pnpm --filter @glooby/api dev
+```
+
+- http://localhost:3000/health — liveness check
+- http://localhost:3000/docs — API reference, generated from the routes
+
+Configuration comes from environment variables, validated at startup by
+`apps/api/src/platform/config.ts`; every variable has a default for local development.
+
+Later batches add the database and the mobile app to this guide.

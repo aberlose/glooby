@@ -30,7 +30,7 @@ Enforced by dependency-cruiser (`packages/config/dependency-rules/index.cjs`):
 | Part                            | Status                    |
 | ------------------------------- | ------------------------- |
 | Workspace, shared config, CI v1 | Batch 1                   |
-| API platform, contracts         | Not started (batch 2)     |
+| API platform, contracts         | In progress (batch 2)     |
 | Database, auth                  | Not started (batch 3)     |
 | Mobile app                      | Not started (batches 4–5) |
 | Delivery pipelines              | Not started (batches 7–8) |
