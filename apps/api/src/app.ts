@@ -7,6 +7,7 @@ import { createRouter } from './platform/router';
 
 const openApiPath = '/openapi.json';
 
+/** What `createApp()` needs from its caller: the server injects real ones, tests capture them. */
 export interface AppDependencies {
   logger: Logger;
 }

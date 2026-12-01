@@ -1,7 +1,7 @@
 import type { MiddlewareHandler } from 'hono';
 import { pino, type DestinationStream, type Logger } from 'pino';
-import type { Config } from './config';
 import type { AppEnv } from './app-env';
+import type { Config } from './config';
 
 /** Creates the root logger: one JSON object per line on stdout, or on `destination`. */
 export function createLogger(
