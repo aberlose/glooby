@@ -11,7 +11,10 @@ import { createRouter } from './platform/router';
 
 const openApiPath = '/openapi.json';
 
-/** What `createApp()` needs from its caller: the server passes the real ones, tests capture the logger's output and override the config. */
+/**
+ * What `createApp()` needs from its caller: the server passes the real ones, tests capture the
+ * logger's output and override the config.
+ */
 export interface AppDependencies {
   config: Config;
   logger: Logger;

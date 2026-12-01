@@ -28,7 +28,8 @@ export function problem(c: Context<AppEnv>, code: ErrorCode, extras: ProblemExtr
   return c.json(body, status, { 'Content-Type': 'application/problem+json' });
 }
 
-// Each status in `problems` belongs to exactly one code; keep it that way so this lookup is unambiguous.
+// Each status in `problems` belongs to exactly one code; keep it that way so this lookup is
+// unambiguous.
 function codeForStatus(status: number): ErrorCode | undefined {
   return (Object.keys(problems) as ErrorCode[]).find((code) => problems[code].status === status);
 }
