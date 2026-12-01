@@ -1,12 +1,20 @@
 import { Scalar } from '@scalar/hono-api-reference';
+import { requestId } from 'hono/request-id';
+import type { Logger } from 'pino';
 import { healthRoutes } from './modules/health/health.routes';
+import { requestLogger } from './platform/logger';
 import { createRouter } from './platform/router';
 
 const openApiPath = '/openapi.json';
 
-/** Assembles the API docs and every module's routes. */
-export function createApp() {
+export interface AppDependencies {
+  logger: Logger;
+}
+
+/** Assembles the platform middleware, the API docs and every module's routes. */
+export function createApp({ logger }: AppDependencies) {
   const app = createRouter();
+  app.use(requestId(), requestLogger(logger));
   app.doc31(openApiPath, { openapi: '3.1.0', info: { title: 'Glooby API', version: '0.0.0' } });
   app.get('/docs', Scalar({ url: openApiPath }));
   return app.route('/', healthRoutes);

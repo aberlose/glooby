@@ -13,10 +13,11 @@ Hono on Node. Read the root `CLAUDE.md` first.
   for the mobile RPC client.
 - `src/server.ts` — process entry point: configuration, logger, HTTP server, shutdown. The only file
   that reads `process`.
-- `src/platform/` — cross-cutting concerns (configuration, router).
+- `src/platform/` — cross-cutting concerns (configuration, router, logging).
   No business rules.
 - `src/modules/<domain>/` — `<domain>.routes.ts → <domain>.service.ts → <domain>.repository.ts`;
   dependency-cruiser enforces the direction.
+- `test/` — test helpers (`createTestApp()` builds the real app and captures its log lines)
 
 ## Rules
 

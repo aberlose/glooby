@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { createApp } from './app';
+import { createTestApp } from '../test/test-app';
 
 const OpenApiDocument = z.object({
   openapi: z.string(),
@@ -10,7 +10,7 @@ const OpenApiDocument = z.object({
 
 describe('app', () => {
   it('publishes an OpenAPI document generated from the routes', async () => {
-    const response = await createApp().request('/openapi.json');
+    const response = await createTestApp().request('/openapi.json');
     expect(response.status).toBe(200);
     const document = OpenApiDocument.parse(await response.json());
     expect(document.openapi).toBe('3.1.0');
@@ -19,7 +19,7 @@ describe('app', () => {
   });
 
   it('serves the API reference UI', async () => {
-    const response = await createApp().request('/docs');
+    const response = await createTestApp().request('/docs');
     expect(response.status).toBe(200);
     expect(response.headers.get('content-type')).toContain('text/html');
     expect(await response.text()).toContain('/openapi.json');
