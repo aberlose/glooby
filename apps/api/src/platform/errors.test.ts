@@ -1,10 +1,10 @@
 import { createRoute, z } from '@hono/zod-openapi';
-import { HTTPException } from 'hono/http-exception';
 import { ProblemDetails } from '@glooby/contracts';
+import { HTTPException } from 'hono/http-exception';
 import { describe, expect, it } from 'vitest';
 import { createTestApp } from '../../test/test-app';
 
-/** The real app plus two test-only routes: one validating a JSON body, one that crashes. */
+/** The real app plus test-only routes: one validating a JSON body, three that throw. */
 function createAppWithTestRoutes() {
   const testApp = createTestApp();
   const greet = createRoute({
