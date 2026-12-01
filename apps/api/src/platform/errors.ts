@@ -38,11 +38,12 @@ export function handleNotFound(c: Context<AppEnv>): Response {
 }
 
 /**
- * Answers every error thrown by a handler. Unexpected errors are logged and hidden from the
- * client: their message may contain internal details.
+ * Answers every error thrown by a handler. HTTP exceptions with a 4xx status that has an error
+ * code become that problem; everything else is logged and hidden from the client: its message
+ * may contain internal details. Add an `ErrorCode` before throwing a new 4xx status.
  */
 export function handleError(error: Error, c: Context<AppEnv>): Response {
-  if (error instanceof HTTPException) {
+  if (error instanceof HTTPException && error.status < 500) {
     const code = codeForStatus(error.status);
     if (code) return problem(c, code, { detail: error.message });
   }

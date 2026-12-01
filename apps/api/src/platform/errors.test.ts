@@ -1,4 +1,5 @@
 import { createRoute, z } from '@hono/zod-openapi';
+import { HTTPException } from 'hono/http-exception';
 import { ProblemDetails } from '@glooby/contracts';
 import { describe, expect, it } from 'vitest';
 import { createTestApp } from '../../test/test-app';
@@ -18,6 +19,12 @@ function createAppWithTestRoutes() {
     .openapi(greet, (c) => c.text(`Hello, ${c.req.valid('json').name}`))
     .get('/crash', () => {
       throw new Error('database password is hunter2');
+    })
+    .get('/unmapped', () => {
+      throw new HTTPException(401);
+    })
+    .get('/server-fault', () => {
+      throw new HTTPException(503, { message: 'database password is hunter2' });
     });
   return testApp;
 }
@@ -66,5 +73,20 @@ describe('error responses', () => {
     expect(logs).toContainEqual(
       expect.objectContaining({ level: 50, requestId: body.requestId, msg: 'unhandled error' }),
     );
+  });
+
+  it('treats an HTTP exception without an error code as unexpected', async () => {
+    const { request, logs } = createAppWithTestRoutes();
+    const body = await expectProblem(await request('/unmapped'), 500, 'internal_error');
+    expect(logs).toContainEqual(
+      expect.objectContaining({ level: 50, requestId: body.requestId, msg: 'unhandled error' }),
+    );
+  });
+
+  it('never sends the message of a 5xx HTTP exception', async () => {
+    const { request } = createAppWithTestRoutes();
+    const body = await expectProblem(await request('/server-fault'), 500, 'internal_error');
+    expect(body).not.toHaveProperty('detail');
+    expect(JSON.stringify(body)).not.toContain('hunter2');
   });
 });
