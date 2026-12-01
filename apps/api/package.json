@@ -15,6 +15,7 @@
     "@hono/zod-openapi": "^1.6.3",
     "@scalar/hono-api-reference": "^0.12.26",
     "hono": "^4.13.22",
+    "hono-rate-limiter": "^0.5.4",
     "pino": "^10.4.0",
     "zod": "^4.6.7"
   },

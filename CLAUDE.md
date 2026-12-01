@@ -47,4 +47,4 @@ prototype; official-docs research = mattpocock research; manual owner steps = ma
 - docs/product — brand and product vision · docs/architecture — system map · docs/adr — decisions
 - docs/guides — how-tos (start with local-setup.md) · docs/superpowers/{specs,plans} — work artifacts
 - packages/config — shared TS/ESLint/Prettier configs and dependency rules
-- apps/api — Hono API (rules in apps/api/CLAUDE.md) · packages/contracts — request and response schemas shared by app and API
+- apps/api — Hono API (rules in apps/api/CLAUDE.md) · packages/contracts — request and response schemas and error codes shared by app and API

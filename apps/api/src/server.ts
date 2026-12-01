@@ -1,11 +1,11 @@
 import { serve } from '@hono/node-server';
-import { pino } from 'pino';
 import { createApp } from './app';
 import { loadConfig } from './platform/config';
+import { createLogger } from './platform/logger';
 
 const config = loadConfig(process.env);
-const logger = pino({ level: config.LOG_LEVEL });
-const server = serve({ fetch: createApp().fetch, port: config.PORT }, (info) => {
+const logger = createLogger(config);
+const server = serve({ fetch: createApp({ config, logger }).fetch, port: config.PORT }, (info) => {
   logger.info({ port: info.port }, 'API listening');
 });
 

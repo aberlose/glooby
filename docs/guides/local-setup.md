@@ -43,7 +43,8 @@ pnpm --filter @glooby/api dev
 - http://localhost:3000/health — liveness check
 - http://localhost:3000/docs — API reference, generated from the routes
 
-Configuration comes from environment variables (`PORT`, `LOG_LEVEL`), validated at startup by
+Configuration comes from environment variables (`PORT`, `LOG_LEVEL`,
+`RATE_LIMIT_PER_MINUTE`), validated at startup by
 `apps/api/src/platform/config.ts`; every variable has a default for local development.
 Example: `PORT=3999 pnpm --filter @glooby/api dev`.
 
