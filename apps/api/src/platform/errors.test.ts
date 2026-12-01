@@ -4,6 +4,8 @@ import { HTTPException } from 'hono/http-exception';
 import { describe, expect, it } from 'vitest';
 import { createTestApp } from '../../test/test-app';
 
+const ERROR_LEVEL = 50; // pino's numeric level for error
+
 /** The real app plus test-only routes: one validating a JSON body, three that throw. */
 function createAppWithTestRoutes() {
   const testApp = createTestApp();
@@ -38,6 +40,12 @@ async function expectProblem(response: Response, status: number, code: string) {
   return body;
 }
 
+function expectUnhandledErrorLogged(logs: Record<string, unknown>[], requestId: string) {
+  expect(logs).toContainEqual(
+    expect.objectContaining({ level: ERROR_LEVEL, requestId, msg: 'unhandled error' }),
+  );
+}
+
 describe('error responses', () => {
   it('answers an unknown route with a not_found problem', async () => {
     const { request } = createTestApp();
@@ -70,17 +78,13 @@ describe('error responses', () => {
     const response = await request('/crash');
     const body = await expectProblem(response, 500, 'internal_error');
     expect(JSON.stringify(body)).not.toContain('hunter2');
-    expect(logs).toContainEqual(
-      expect.objectContaining({ level: 50, requestId: body.requestId, msg: 'unhandled error' }),
-    );
+    expectUnhandledErrorLogged(logs, body.requestId);
   });
 
   it('treats an HTTP exception without an error code as unexpected', async () => {
     const { request, logs } = createAppWithTestRoutes();
     const body = await expectProblem(await request('/unmapped'), 500, 'internal_error');
-    expect(logs).toContainEqual(
-      expect.objectContaining({ level: 50, requestId: body.requestId, msg: 'unhandled error' }),
-    );
+    expectUnhandledErrorLogged(logs, body.requestId);
   });
 
   it('never sends the message of a 5xx HTTP exception', async () => {

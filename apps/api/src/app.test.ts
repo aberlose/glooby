@@ -20,9 +20,20 @@ describe('app', () => {
   });
 
   it('keeps security headers on error responses', async () => {
-    const { request } = createTestApp({ RATE_LIMIT_PER_MINUTE: 1 });
-    expectSecurityHeaders(await request('/nope')); // 404
-    expectSecurityHeaders(await request('/health')); // 429: over the limit of 1
+    const testApp = createTestApp({ RATE_LIMIT_PER_MINUTE: 2 });
+    testApp.app.get('/crash', () => {
+      throw new Error('boom');
+    });
+    const { request } = testApp;
+    const crash = await request('/crash'); // 500
+    expect(crash.status).toBe(500);
+    expectSecurityHeaders(crash);
+    const missing = await request('/nope'); // 404
+    expect(missing.status).toBe(404);
+    expectSecurityHeaders(missing);
+    const limited = await request('/health'); // 429: over the limit of 2
+    expect(limited.status).toBe(429);
+    expectSecurityHeaders(limited);
   });
 
   it('grants no cross-origin access to browsers', async () => {

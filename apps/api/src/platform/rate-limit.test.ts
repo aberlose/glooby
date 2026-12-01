@@ -10,7 +10,16 @@ describe('rate limiting', () => {
     const response = await request('/health');
     expect(response.status).toBe(429);
     expect(response.headers.get('retry-after')).toMatch(/^\d+$/);
-    expect(ProblemDetails.parse(await response.json()).code).toBe('rate_limited');
+    const body = ProblemDetails.parse(await response.json());
+    expect(body.code).toBe('rate_limited');
+    expect(body.requestId).toBe(response.headers.get('x-request-id'));
+  });
+
+  it('announces the limit in standard headers', async () => {
+    const { request } = createTestApp({ RATE_LIMIT_PER_MINUTE: 5 });
+    const response = await request('/health');
+    expect(response.headers.get('ratelimit-policy')).toBe('5;w=60');
+    expect(response.headers.get('ratelimit')).toMatch(/^limit=5, remaining=4, reset=\d+$/);
   });
 
   it('counts each client IP address separately', async () => {
@@ -21,10 +30,9 @@ describe('rate limiting', () => {
   });
 
   it('puts clients without a known address in one shared bucket', async () => {
-    const { app } = createTestApp({ RATE_LIMIT_PER_MINUTE: 1 });
-    const anonymous = { incoming: { socket: {} } };
-    await app.request('/health', undefined, anonymous);
-    const response = await app.request('/health', undefined, anonymous);
+    const { request } = createTestApp({ RATE_LIMIT_PER_MINUTE: 1 });
+    await request('/health', undefined, null);
+    const response = await request('/health', undefined, null);
     expect(response.status).toBe(429);
   });
 });

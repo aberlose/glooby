@@ -35,10 +35,11 @@ Hono on Node. Read the root `CLAUDE.md` first.
 - Answer every failure with an RFC 9457 problem: `problem(c, code)` from `platform/errors.ts`. Add new
   codes to `ErrorCode` in `@glooby/contracts`; never rename or reuse one. For unexpected failures, just
   throw: `handleError` logs the error and hides its message from the client.
-- Log with `c.get('logger')`, which tags each line with the request ID. Never use `console`, and never
-  log tokens, passwords or personal data.
+- Log with `c.get('logger')`, which tags each line with the request ID. Never use `console`, never
+  log tokens, passwords or personal data, and never put them in error messages: `handleError` logs
+  unexpected errors in full.
 - No CORS middleware: no browser client exists, so browsers get no cross-origin access. Add `hono/cors`
-  with an explicit allow-list when one does.
+  with an explicit allow-list when one does (ADR 0008).
 - Rate limiting counts requests per client IP address, in memory, per instance (`RATE_LIMIT_PER_MINUTE`).
 - Tests build the app with `createTestApp()` from `test/test-app.ts`; it captures log lines and lets
   a test choose the client IP address.
