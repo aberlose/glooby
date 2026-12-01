@@ -5,7 +5,7 @@ import { createLogger } from './platform/logger';
 
 const config = loadConfig(process.env);
 const logger = createLogger(config);
-const server = serve({ fetch: createApp({ logger }).fetch, port: config.PORT }, (info) => {
+const server = serve({ fetch: createApp({ config, logger }).fetch, port: config.PORT }, (info) => {
   logger.info({ port: info.port }, 'API listening');
 });
 

@@ -8,7 +8,30 @@ const OpenApiDocument = z.object({
   components: z.object({ schemas: z.record(z.string(), z.unknown()) }),
 });
 
+function expectSecurityHeaders(response: Response) {
+  expect(response.headers.get('x-content-type-options')).toBe('nosniff');
+  expect(response.headers.get('strict-transport-security')).toContain('max-age=');
+  expect(response.headers.get('x-frame-options')).toBe('SAMEORIGIN');
+}
+
 describe('app', () => {
+  it('sends security headers', async () => {
+    expectSecurityHeaders(await createTestApp().request('/health'));
+  });
+
+  it('keeps security headers on error responses', async () => {
+    const { request } = createTestApp({ RATE_LIMIT_PER_MINUTE: 1 });
+    expectSecurityHeaders(await request('/nope')); // 404
+    expectSecurityHeaders(await request('/health')); // 429: over the limit of 1
+  });
+
+  it('grants no cross-origin access to browsers', async () => {
+    const response = await createTestApp().request('/health', {
+      headers: { origin: 'https://evil.example' },
+    });
+    expect(response.headers.get('access-control-allow-origin')).toBeNull();
+  });
+
   it('publishes an OpenAPI document generated from the routes', async () => {
     const response = await createTestApp().request('/openapi.json');
     expect(response.status).toBe(200);
