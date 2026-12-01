@@ -19,4 +19,12 @@ describe('rate limiting', () => {
     const response = await request('/health', undefined, '203.0.113.2');
     expect(response.status).toBe(200);
   });
+
+  it('puts clients without a known address in one shared bucket', async () => {
+    const { app } = createTestApp({ RATE_LIMIT_PER_MINUTE: 1 });
+    const anonymous = { incoming: { socket: {} } };
+    await app.request('/health', undefined, anonymous);
+    const response = await app.request('/health', undefined, anonymous);
+    expect(response.status).toBe(429);
+  });
 });

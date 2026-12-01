@@ -6,7 +6,8 @@ import { problem } from './errors';
 
 /**
  * Limits each client IP address to `limitPerMinute` requests per minute. Counters live in
- * memory, so the limit applies per server instance.
+ * memory, so the limit applies per server instance. Clients without a known address share one
+ * counter.
  */
 export function rateLimit(limitPerMinute: number): MiddlewareHandler<AppEnv> {
   return rateLimiter<AppEnv>({
