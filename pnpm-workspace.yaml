@@ -3,6 +3,8 @@ packages:
   - packages/*
 
 allowBuilds:
+  # esbuild's install script only checks its platform binary, which pnpm already installs.
+  esbuild: false
   lefthook: true
 
 engineStrict: true

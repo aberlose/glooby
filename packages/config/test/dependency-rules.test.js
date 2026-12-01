@@ -41,14 +41,16 @@ const project = {
     '{ "name": "lodash", "main": "index.js" }\n',
   'packages/contracts/node_modules/lodash/index.js': 'module.exports = {};\n',
   'packages/other/index.ts': 'export const other = 1;\n',
-  'packages/contracts/index.ts': [
+  'packages/contracts/src/index.ts': [
     "import { readFileSync } from 'node:fs';",
     "import lodash from 'lodash';",
     "import zod from 'zod';",
-    "import { other } from '../other/index';",
+    "import { other } from '../../other/index';",
     'export const contract = { readFileSync, lodash, zod, other };',
     '',
   ].join('\n'),
+  // Allowed: the package's tooling config is not part of the contract.
+  'packages/contracts/eslint.config.js': "export { other as default } from '../other/index';\n",
 };
 
 let root;
@@ -79,9 +81,9 @@ test('each boundary violation is reported, and only those', () => {
   assert.deepEqual(violations(), [
     'api-modules-talk-through-services: apps/api/src/modules/feed/feed.service.ts -> apps/api/src/modules/books/books.repository.ts',
     'api-repository-is-the-bottom-layer: apps/api/src/modules/books/books.repository.ts -> apps/api/src/modules/books/books.service.ts',
-    'contracts-depend-only-on-zod: packages/contracts/index.ts -> fs',
-    'contracts-depend-only-on-zod: packages/contracts/index.ts -> packages/contracts/node_modules/lodash/index.js',
-    'contracts-depend-only-on-zod: packages/contracts/index.ts -> packages/other/index.ts',
+    'contracts-depend-only-on-zod: packages/contracts/src/index.ts -> fs',
+    'contracts-depend-only-on-zod: packages/contracts/src/index.ts -> packages/contracts/node_modules/lodash/index.js',
+    'contracts-depend-only-on-zod: packages/contracts/src/index.ts -> packages/other/index.ts',
     'no-runtime-imports-between-apps: apps/mobile/runtime.ts -> apps/api/app.ts',
     'packages-never-depend-on-apps: packages/lib/index.ts -> apps/api/app.ts',
   ]);
