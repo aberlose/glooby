@@ -2,6 +2,7 @@ import { Scalar } from '@scalar/hono-api-reference';
 import { requestId } from 'hono/request-id';
 import type { Logger } from 'pino';
 import { healthRoutes } from './modules/health/health.routes';
+import { handleError, handleNotFound } from './platform/errors';
 import { requestLogger } from './platform/logger';
 import { createRouter } from './platform/router';
 
@@ -16,6 +17,8 @@ export interface AppDependencies {
 export function createApp({ logger }: AppDependencies) {
   const app = createRouter();
   app.use(requestId(), requestLogger(logger));
+  app.notFound(handleNotFound);
+  app.onError(handleError);
   app.doc31(openApiPath, { openapi: '3.1.0', info: { title: 'Glooby API', version: '0.0.0' } });
   app.get('/docs', Scalar({ url: openApiPath }));
   return app.route('/', healthRoutes);
