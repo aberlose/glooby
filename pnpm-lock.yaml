@@ -220,19 +220,19 @@ importers:
         version: link:../../packages/contracts
       '@hono/node-server':
         specifier: ^2.1.11
-        version: 2.1.11(hono@4.13.23)
+        version: 2.1.11(hono@4.13.26)
       '@hono/zod-openapi':
         specifier: ^1.6.3
-        version: 1.6.3(hono@4.13.23)(zod@4.6.7)
+        version: 1.6.3(hono@4.13.26)(zod@4.6.7)
       '@scalar/hono-api-reference':
         specifier: ^0.12.26
-        version: 0.12.26(hono@4.13.23)
+        version: 0.12.26(hono@4.13.26)
       hono:
-        specifier: ^4.13.22
-        version: 4.13.23
+        specifier: ^4.13.26
+        version: 4.13.26
       hono-rate-limiter:
         specifier: ^0.5.4
-        version: 0.5.4(hono@4.13.23)
+        version: 0.5.4(hono@4.13.26)
       pino:
         specifier: ^10.4.0
         version: 10.4.0
@@ -1313,8 +1313,8 @@ packages:
       unstorage:
         optional: true
 
-  hono@4.13.23:
-    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
+  hono@4.13.26:
+    resolution: {integrity: sha512-VHFrQfA69ha3J0bpxZ0P0GgoKVv6vMH6kmhYC5jmWfRrDt3z5GspR7UrCSyDAc63reI9VvsfdWvPUXjzNU3xYQ==}
     engines: {node: '>=16.9.0'}
 
   hookified@1.15.1:
@@ -2294,21 +2294,21 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@hono/node-server@2.1.11(hono@4.13.23)':
+  '@hono/node-server@2.1.11(hono@4.13.26)':
     dependencies:
-      hono: 4.13.23
+      hono: 4.13.26
 
-  '@hono/zod-openapi@1.6.3(hono@4.13.23)(zod@4.6.7)':
+  '@hono/zod-openapi@1.6.3(hono@4.13.26)(zod@4.6.7)':
     dependencies:
       '@asteasolutions/zod-to-openapi': 9.1.0(zod@4.6.7)
-      '@hono/zod-validator': 0.9.1(hono@4.13.23)(zod@4.6.7)
-      hono: 4.13.23
+      '@hono/zod-validator': 0.9.1(hono@4.13.26)(zod@4.6.7)
+      hono: 4.13.26
       openapi3-ts: 4.6.2
       zod: 4.6.7
 
-  '@hono/zod-validator@0.9.1(hono@4.13.23)(zod@4.6.7)':
+  '@hono/zod-validator@0.9.1(hono@4.13.26)(zod@4.6.7)':
     dependencies:
-      hono: 4.13.23
+      hono: 4.13.26
       zod: 4.6.7
 
   '@humanfs/core@0.19.2':
@@ -2411,10 +2411,10 @@ snapshots:
 
   '@scalar/helpers@0.20.1': {}
 
-  '@scalar/hono-api-reference@0.12.26(hono@4.13.23)':
+  '@scalar/hono-api-reference@0.12.26(hono@4.13.26)':
     dependencies:
       '@scalar/client-side-rendering': 0.4.25
-      hono: 4.13.23
+      hono: 4.13.26
 
   '@scalar/schemas@0.21.0':
     dependencies:
@@ -2950,11 +2950,11 @@ snapshots:
 
   help-me@5.0.0: {}
 
-  hono-rate-limiter@0.5.4(hono@4.13.23):
+  hono-rate-limiter@0.5.4(hono@4.13.26):
     dependencies:
-      hono: 4.13.23
+      hono: 4.13.26
 
-  hono@4.13.23: {}
+  hono@4.13.26: {}
 
   hookified@1.15.1: {}
 
